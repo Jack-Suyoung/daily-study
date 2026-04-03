@@ -537,7 +537,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        중복 방지
+        다이어그램
       
     </span>
   </a>
@@ -548,7 +548,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        자주 쓰는 조합 예시
+        중복 방지
       
     </span>
   </a>
@@ -557,6 +557,17 @@
       
         <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자주 쓰는 조합 예시
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         웹 서빙
@@ -665,7 +676,7 @@
   <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        중복 방지
+        다이어그램
       
     </span>
   </a>
@@ -676,7 +687,7 @@
   <a href="#_7" class="md-nav__link">
     <span class="md-ellipsis">
       
-        자주 쓰는 조합 예시
+        중복 방지
       
     </span>
   </a>
@@ -685,6 +696,17 @@
       
         <li class="md-nav__item">
   <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자주 쓰는 조합 예시
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
     <span class="md-ellipsis">
       
         웹 서빙
@@ -790,7 +812,52 @@
 </tr>
 </tbody>
 </table>
-<h2 id="_6">중복 방지<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<h2 id="_6">다이어그램<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
+<p>리포트에 Mermaid 다이어그램이 자동으로 포함될 수 있습니다.
+아키텍처, 성능 비교, 데이터 흐름 등 시각화가 이해에 도움이 되는 경우에만 항목당 최대 2개까지 생성됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>유형</th>
+<th>용도</th>
+<th>예시</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>graph TD/LR</code></td>
+<td>아키텍처, 파이프라인 흐름</td>
+<td>모델 구조도</td>
+</tr>
+<tr>
+<td><code>sequenceDiagram</code></td>
+<td>모듈 간 상호작용</td>
+<td>학습 루프</td>
+</tr>
+<tr>
+<td><code>xychart-beta</code></td>
+<td>성능 비교 바 차트</td>
+<td>벤치마크 결과</td>
+</tr>
+<tr>
+<td><code>pie</code></td>
+<td>구성 비율</td>
+<td>데이터셋 분포</td>
+</tr>
+</tbody>
+</table>
+<p>예시:</p>
+<pre class="mermaid"><code>graph LR
+    A[카메라 입력] --&gt; B[Vision Encoder]
+    B --&gt; C[World Model]
+    C --&gt; D[VLA Policy]
+    D --&gt; E[조향/가속/제동]</code></pre>
+<pre class="mermaid"><code>xychart-beta
+    title "NAVSIM 벤치마크 PDMS 비교"
+    x-axis ["기존 SOTA", "DriveVLA-W0", "Human"]
+    y-axis "PDMS (%)" 80 --&gt; 100
+    bar [85.6, 90.2, 94.8]</code></pre>
+<h2 id="_7">중복 방지<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li>한 번 수집된 자료는 <code>history.json</code>에 자동 기록됩니다.</li>
 <li>다음 실행 시 이전에 수집한 자료는 자동으로 제외됩니다.</li>
@@ -798,7 +865,7 @@
 </ul>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>rm<span class="w"> </span>history.json
 </code></pre></div>
-<h2 id="_7">자주 쓰는 조합 예시<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
+<h2 id="_8">자주 쓰는 조합 예시<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
 <p><strong>빠른 훑어보기</strong> (5분 분량):
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">processing</span><span class="p">:</span>
 <a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">summary</span>
@@ -816,7 +883,7 @@
 <a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">  </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">detailed</span>
 <a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">  </span><span class="nt">max_total_items</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">3</span>
 </code></pre></div></p>
-<h2 id="_8">웹 서빙<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h2>
+<h2 id="_9">웹 서빙<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="c1"># 로컬 웹 서버 시작 (http://localhost:8000)</span>
 <a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>./serve.sh
 <a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a>
