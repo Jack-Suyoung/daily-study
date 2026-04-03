@@ -1,0 +1,72 @@
+# ============================================================
+# Daily Study Pipeline - 사용자 설정 파일
+# 이 파일을 수정하여 키워드, 인물, 소스 등을 변경할 수 있습니다.
+# ============================================================
+
+# 관심 키워드 (자유롭게 추가/삭제 가능)
+keywords:
+  - autonomous driving
+  - VLA (Vision-Language-Action)
+  - AI foundation model
+  - end-to-end driving
+  - world model
+
+# 팔로우할 인물 및 조직
+follow:
+  people:
+    - name: Dario Amodei
+      affiliation: Anthropic CEO
+    - name: Sam Altman
+      affiliation: OpenAI CEO
+    - name: 노정석
+      affiliation: AI researcher
+  organizations:
+    - name: Waymo
+      url: https://waymo.com/blog/
+    - name: Anthropic
+      url: https://www.anthropic.com/research
+
+# 소스 설정 (enabled: false로 비활성화, priority 숫자가 낮을수록 우선)
+sources:
+  - name: arXiv
+    enabled: true
+    priority: 1
+    search_query: "arxiv.org {keyword} latest research paper"
+    max_items: 5
+
+  - name: Semantic Scholar
+    enabled: true
+    priority: 2
+    search_query: "semanticscholar.org {keyword} recent influential paper"
+    max_items: 5
+
+  - name: Blog
+    enabled: true
+    priority: 3
+    search_query: "{keyword} technical blog post latest"
+    max_items: 3
+
+  - name: YouTube
+    enabled: true
+    priority: 4
+    search_query: "youtube.com {keyword} latest talk lecture"
+    max_items: 3
+
+  - name: GitHub
+    enabled: true
+    priority: 5
+    search_query: "github.com {keyword} trending repository"
+    max_items: 3
+
+# 가공 설정
+processing:
+  # style: minimal (링크+한줄요약) | summary (핵심 요약) | detailed (논문형 줄글)
+  style: detailed
+  # language: ko (한국어) | en (영어)
+  language: ko
+  # 전체 리포트 최대 항목 수 (소수 정예, 심층 분석)
+  max_total_items: 5
+
+# 출력 설정
+output:
+  directory: ./output

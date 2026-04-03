@@ -1,0 +1,122 @@
+[
+  {
+    "date": "2026-04-04",
+    "title": "Latent-WAM: Latent World Action Modeling for End-to-End Autonomous Driving",
+    "url": "https://arxiv.org/abs/2603.24581",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "DreamerAD: Efficient Reinforcement Learning via Latent World Model for Autonomous Driving",
+    "url": "https://arxiv.org/abs/2603.24587",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "The Era of End-to-End Autonomy: Transitioning from Rule-Based Driving to Large Driving Models",
+    "url": "https://arxiv.org/abs/2603.16050",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "ACoT-VLA: Action Chain-of-Thought for Vision-Language-Action Models",
+    "url": "https://arxiv.org/abs/2601.11404",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Rethinking the Practicality of VLA Model: LLaVA-VLA",
+    "url": "https://arxiv.org/abs/2602.22663",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Waymo World Model: A New Frontier For Autonomous Driving Simulation",
+    "url": "https://waymo.com/blog/2026/02/the-waymo-world-model-a-new-frontier-for-autonomous-driving-simulation/",
+    "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "6세대 Waymo Driver: 완전 자율 운행 개시",
+    "url": "https://waymo.com/blog/2026/02/ro-on-6th-gen-waymo-driver/",
+    "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "DeepRoute.ai 40B VLA Foundation Model at NVIDIA GTC 2026",
+    "url": "https://www.prnewswire.com/news-releases/deeprouteai-presents-40b-vision-language-action-foundation-model-at-nvidia-gtc-2026-accelerating-autonomous-driving-at-scale-302716046.html",
+    "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "PhyGenesis: Physically Consistent Driving Video World Models",
+    "url": "https://arxiv.org/abs/2603.24506",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "UniDrive-WM: Unified Understanding, Planning and Generation World Model",
+    "url": "https://arxiv.org/abs/2601.04453",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "DriveVLA-W0: World Models Amplify Data Scaling Law in Autonomous Driving",
+    "url": "https://github.com/BraveGroup/DriveVLA-W0",
+    "source": "GitHub"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "OpenDriveVLA: End-to-end Autonomous Driving with Large VLA Model",
+    "url": "https://github.com/DriveVLA/OpenDriveVLA",
+    "source": "GitHub"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "NVIDIA Alpamayo: Open Reasoning VLA Model for Autonomous Driving",
+    "url": "https://blogs.nvidia.com/blog/2026-ces-special-presentation/",
+    "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "AutoWorld: Scaling Multi-Agent Traffic Simulation with Self-Supervised World Models",
+    "url": "https://arxiv.org/abs/2603.28963",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Anthropic Economic Index: Learning Curves",
+    "url": "https://www.anthropic.com/research/economic-index-march-2026-report",
+    "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "VLAW: Iterative Co-Improvement of Vision-Language-Action Policy and World Model",
+    "url": "https://arxiv.org/abs/2602.12063",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "RaWMPC: Risk-Aware World Model Predictive Control for Generalizable End-to-End Autonomous Driving",
+    "url": "https://arxiv.org/abs/2602.23259",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "UniWorldVLA: Unified World Modeling and Planning via Vision-Language-Action",
+    "url": "https://github.com/LogosRoboticsGroup/UniWorldVLA",
+    "source": "GitHub"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Wayve GAIA-3: Advancing World Models from Simulation to Evaluation",
+    "url": "https://wayve.ai/press/wayve-launches-gaia3/",
+    "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Mobileye CES 2026: Dual-Thinking Architecture and ACI",
+    "url": "https://www.mobileye.com/blog/takeaways-from-the-mobileye-press-conference-with-ceo-prof-amnon-shashua-at-ces-2026/",
+    "source": "Blog"
+  }
+]
