@@ -73,6 +73,36 @@ processing:
 | `summary` | 핵심 요약 | 200~400자 |
 | `detailed` | 논문형 심층 분석 (배경, 방법론, 결과, 시사점) | 3000~5000자 |
 
+## 다이어그램
+
+리포트에 Mermaid 다이어그램이 자동으로 포함될 수 있습니다.
+아키텍처, 성능 비교, 데이터 흐름 등 시각화가 이해에 도움이 되는 경우에만 항목당 최대 2개까지 생성됩니다.
+
+| 유형 | 용도 | 예시 |
+|------|------|------|
+| `graph TD/LR` | 아키텍처, 파이프라인 흐름 | 모델 구조도 |
+| `sequenceDiagram` | 모듈 간 상호작용 | 학습 루프 |
+| `xychart-beta` | 성능 비교 바 차트 | 벤치마크 결과 |
+| `pie` | 구성 비율 | 데이터셋 분포 |
+
+예시:
+
+```mermaid
+graph LR
+    A[카메라 입력] --> B[Vision Encoder]
+    B --> C[World Model]
+    C --> D[VLA Policy]
+    D --> E[조향/가속/제동]
+```
+
+```mermaid
+xychart-beta
+    title "NAVSIM 벤치마크 PDMS 비교"
+    x-axis ["기존 SOTA", "DriveVLA-W0", "Human"]
+    y-axis "PDMS (%)" 80 --> 100
+    bar [85.6, 90.2, 94.8]
+```
+
 ## 중복 방지
 
 - 한 번 수집된 자료는 `history.json`에 자동 기록됩니다.
