@@ -1,0 +1,1417 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="자율주행 AI 기술 큐레이션 리포트">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../2026-04-04_autonomous-driving_vla_ai-foundation-model/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>2026-04-04 — robust trajectory tracking control uncertain reference autonomous driving, mpc chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory - Daily Study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#daily-study-report-2026-04-04" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="Daily Study" class="md-header__button md-logo" aria-label="Daily Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Daily Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2026-04-04 — robust trajectory tracking control uncertain reference autonomous driving, mpc chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크 모드"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트 모드"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Reports
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  설정 가이드
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Daily Study" class="md-nav__button md-logo" aria-label="Daily Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Daily Study
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-04 — robust trajectory tracking control uncertain reference autonomous driving, mpc chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-04 — robust trajectory tracking control uncertain reference autonomous driving, mpc chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#keywords-robust-trajectory-tracking-control-uncertain-reference-autonomous-driving-mpc-chattering-suppression-trajectory-replanning-vehicle-control-lateral-longitudinal-control-noisy-trajectory-reference-trajectory-temporal-consistency-vehicle-control-anti-jitter-path-tracking-control-autonomous-driving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keywords: robust trajectory tracking control uncertain reference autonomous driving, MPC chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory, reference trajectory temporal consistency vehicle control, anti-jitter path tracking control autonomous driving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-set-theoretic-receding-horizon-control-for-obstacle-avoidance-and-overtaking-in-autonomous-highway-driving-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-path-tracking-with-dynamic-control-point-blending-for-autonomous-vehicles-an-experimental-study-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-a-trajectory-tracking-and-motion-control-framework-for-automated-vehicles-using-adaptive-robust-control-and-machine-learning-sciencedirect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning — ScienceDirect
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning — ScienceDirect">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-optimized-adaptive-mpc-for-lateral-control-of-autonomous-vehicles-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-safe-and-real-time-consistent-planning-for-autonomous-vehicles-in-partially-observed-environments-via-parallel-consensus-optimization-arxiv-ieee-tits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization — arXiv / IEEE TITS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization — arXiv / IEEE TITS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        참고 링크 모음
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-04-04_autonomous-driving_vla_ai-foundation-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-04 — autonomous driving, vla, ai foundation model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설정 가이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#keywords-robust-trajectory-tracking-control-uncertain-reference-autonomous-driving-mpc-chattering-suppression-trajectory-replanning-vehicle-control-lateral-longitudinal-control-noisy-trajectory-reference-trajectory-temporal-consistency-vehicle-control-anti-jitter-path-tracking-control-autonomous-driving" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keywords: robust trajectory tracking control uncertain reference autonomous driving, MPC chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory, reference trajectory temporal consistency vehicle control, anti-jitter path tracking control autonomous driving
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-set-theoretic-receding-horizon-control-for-obstacle-avoidance-and-overtaking-in-autonomous-highway-driving-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-path-tracking-with-dynamic-control-point-blending-for-autonomous-vehicles-an-experimental-study-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-a-trajectory-tracking-and-motion-control-framework-for-automated-vehicles-using-adaptive-robust-control-and-machine-learning-sciencedirect" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning — ScienceDirect
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning — ScienceDirect">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-optimized-adaptive-mpc-for-lateral-control-of-autonomous-vehicles-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-safe-and-real-time-consistent-planning-for-autonomous-vehicles-in-partially-observed-environments-via-parallel-consensus-optimization-arxiv-ieee-tits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization — arXiv / IEEE TITS
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization — arXiv / IEEE TITS">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        참고 링크 모음
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="daily-study-report-2026-04-04">Daily Study Report — 2026-04-04<a class="headerlink" href="#daily-study-report-2026-04-04" title="Permanent link">&para;</a></h1>
+<h2 id="keywords-robust-trajectory-tracking-control-uncertain-reference-autonomous-driving-mpc-chattering-suppression-trajectory-replanning-vehicle-control-lateral-longitudinal-control-noisy-trajectory-reference-trajectory-temporal-consistency-vehicle-control-anti-jitter-path-tracking-control-autonomous-driving">Keywords: robust trajectory tracking control uncertain reference autonomous driving, MPC chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory, reference trajectory temporal consistency vehicle control, anti-jitter path tracking control autonomous driving<a class="headerlink" href="#keywords-robust-trajectory-tracking-control-uncertain-reference-autonomous-driving-mpc-chattering-suppression-trajectory-replanning-vehicle-control-lateral-longitudinal-control-noisy-trajectory-reference-trajectory-temporal-consistency-vehicle-control-anti-jitter-path-tracking-control-autonomous-driving" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>자동 생성된 기술 큐레이션 리포트입니다. 총 5개의 자료를 수집했습니다.</p>
+</blockquote>
+<hr />
+<h2 id="1-set-theoretic-receding-horizon-control-for-obstacle-avoidance-and-overtaking-in-autonomous-highway-driving-arxiv">1. Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving — arXiv<a class="headerlink" href="#1-set-theoretic-receding-horizon-control-for-obstacle-avoidance-and-overtaking-in-autonomous-highway-driving-arxiv" title="Permanent link">&para;</a></h2>
+<h3 id="_1">배경 및 동기<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>자율주행 차량의 고속도로 주행에서 장애물 회피와 추월은 가장 핵심적인 기동(maneuver) 중 하나이며, 이를 안전하게 수행하기 위해서는 차량의 비선형 동역학, 환경의 불확실성, 그리고 실시간 계산 가능성을 동시에 만족하는 제어 프레임워크가 필요하다. 기존의 비선형 모델 예측 제어(Nonlinear MPC, NLMPC)는 비선형 최적화 문제를 매 시간 단계마다 풀어야 하기 때문에 계산 부담이 크고, 실시간 구현에 어려움이 있다. 특히 다차선 고속도로에서 다수의 선행 차량이 존재하는 상황에서는 동적 장애물에 의한 교란을 실시간으로 처리해야 하며, 제약 조건(조향각, 가속도, 안전 거리 등)을 항상 만족해야 한다. 이러한 문제를 해결하기 위해 집합론적(set-theoretic) 접근법이 주목받고 있으며, 본 논문은 기존의 안정화(stabilization) 목적에 머물렀던 집합론적 MPC를 모션 플래닝(motion planning)으로 확장한 최초의 시도 중 하나이다. 자율주행 분야에서 안전성과 실시간성의 동시 달성은 양산 적용의 핵심 과제로, 본 연구는 이 두 가지를 형식적으로(formally) 보장하는 제어 아키텍처를 제안한다는 점에서 큰 의의가 있다.</p>
+<h3 id="_2">핵심 방법론/아이디어<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>본 논문의 핵심은 6자유도(6-DOF) 비선형 차량 모델을 불확실 폴리토프(polytopic) 이산 시간 선형 시스템으로 임베딩하여, 비선형성을 근사 오차 없이 볼록 다면체 내에 가두는 Quasi-LPV(Linear Parameter-Varying) 프레임워크를 구성하는 것이다.</p>
+<p>상태 벡터는 x = [Δv_x^ego, ẏ, ψ, ψ̇, y_rel, x_rel]ᵀ ∈ ℝ⁶으로, 자차의 속도 편차, 횡방향 속도, 요각, 요레이트, 상대 횡/종방향 위치를 포함한다. 제어 입력은 u = [δ_f, ẍ_des]ᵀ(전륜 조향각, 종방향 가속도)이고, 교란은 d = [Ẏ_lead, Δv_x^lead]ᵀ(선행 차량의 횡방향/종방향 변동)으로 모델링된다.</p>
+<p>스케줄링 파라미터 γ₁ = 요각, γ₂ = 요레이트, γ₃ = 1/(v̄ + v_x)로 정의하면, 무한 차원의 Quasi-LPV 시스템이 2³ = 8개 꼭짓점을 가진 유한 볼록 폴리토프로 바운딩된다. 이를 통해 비선형 커플링 항과 유리식(rational fraction)을 근사 오차 없이 처리할 수 있다.</p>
+<p>제어 전략의 핵심인 Set-Theoretic Fast Ellipsoidal MPC(ST-FE-MPC)는 로버스트 제어 불변 집합(robust control invariant set)을 재귀적으로 구축한다. 터미널 타원체 ℰ₀에서 시작하여 1단계 제어 가능 집합의 최대 체적 내부 타원체 근사를 반복 계산하여 ℰ₀ ⊂ ℰ₁ ⊂ ... ⊂ ℰ∞의 중첩 집합 시퀀스를 오프라인으로 생성한다. 온라인에서는 현재 상태가 어떤 타원체에 속하는지를 집합 소속(set-membership) 평가를 통해 판별하고, 해당 타원체에서 내부 타원체로의 이동을 보장하는 제어 입력을 계산한다. 이 과정은 비볼록 최적화 대신 단순한 이차 형식 평가로 수행되므로 계산 시간이 대폭 절감된다.</p>
+<pre class="mermaid"><code>graph TD
+    A[6-DOF 비선형 차량 모델] --&gt; B[Quasi-LPV 폴리토프 임베딩]
+    B --&gt; C[오프라인: 중첩 타원체 시퀀스 계산]
+    C --&gt; D[온라인: 집합 소속 평가]
+    D --&gt; E[제어 입력 계산]
+    E --&gt; F[조향각 + 가속도 명령]
+    G[선행 차량 교란] --&gt; D
+    F --&gt; H[CARLA 시뮬레이터 검증]</code></pre>
+<h3 id="_3">주요 결과 및 분석<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>CARLA 3D 시뮬레이터에서 두 가지 시나리오로 검증을 수행했다. 시나리오 1은 2차선 표준 추월로, 선행 차량 속도 20 m/s(72 km/h), 초기 간격 50 m, 도로 폭 8 m 조건에서 실험했다. 시나리오 2는 3차선 다중 차량 추월로, 두 대의 선행 차량(하나는 19→20 m/s 가속)이 있는 더 복잡한 환경이다. 기존 NLMPC와 비교하여 온라인 계산 시간을 <strong>90% 이상 절감</strong>하면서도 유사한 횡방향 추적 정확도를 달성했다. 가장 주목할 점은 조향각과 가속도 입력이 항상 제약 범위(조향 ±0.5 rad, 가속 ±2 m/s²) 내에서 <strong>매끄럽고 채터링 없는(chatter-free) 프로파일</strong>을 보인 반면, NLMPC는 간헐적으로 공격적인 포화 패턴을 나타냈다는 것이다. 또한 상대 거리가 최소 안전 거리 12 m에 접근하지 않아 로버스트한 충돌 시간(TTC) 인증이 가능했다. 단조 감소하는 스위칭 시그널 i(t)는 재귀적 실행 가능성(recursive feasibility)을 실증적으로 검증했다.</p>
+<h3 id="_4">자율주행 분야에서의 시사점<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>이 연구는 자율주행 제어 분야에서 오랫동안 트레이드오프로 여겨졌던 <strong>안전성 보장(형식적 증명)</strong>과 <strong>실시간 실행 가능성</strong>을 동시에 달성한 사례로서 주목할 만하다. 90% 이상의 계산 시간 절감은 차량 탑재 ECU에서의 실시간 구현 가능성을 크게 높이며, 채터링 없는 매끄러운 입력 프로파일은 탑승자 안락성(comfort) 측면에서도 유리하다. 특히 폴리토프 임베딩을 통해 비선형 동역학을 형식적으로 처리하면서도 오프라인-온라인 분리 전략으로 계산 효율성을 확보한 접근은, Waymo나 Mobileye 같은 기업의 양산 제어 파이프라인에 통합될 수 있는 현실적인 경로를 제시한다. 다만 현재는 고속도로 시나리오에 한정되어 있으며, 도심 환경의 복잡한 교차로나 보행자 상호작용으로의 확장이 향후 과제이다. 또한 Quasi-LPV 모델의 파라미터 범위 설정이 실제 차량의 다양한 운행 조건을 충분히 커버하는지에 대한 추가 검증이 필요하다.</p>
+<blockquote>
+<p>원문: https://arxiv.org/abs/2604.01790</p>
+</blockquote>
+<hr />
+<h2 id="2-path-tracking-with-dynamic-control-point-blending-for-autonomous-vehicles-an-experimental-study-arxiv">2. Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study — arXiv<a class="headerlink" href="#2-path-tracking-with-dynamic-control-point-blending-for-autonomous-vehicles-an-experimental-study-arxiv" title="Permanent link">&para;</a></h2>
+<h3 id="_5">배경 및 동기<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>자율주행 차량의 경로 추적(path tracking)에서 가장 기본적인 설계 결정 중 하나는 제어 기준점(control reference point)의 선택이다. 전통적으로 Stanley 제어기는 전축(front axle)을, Pure Pursuit는 후축(rear axle)을 기준점으로 사용하며, 각각 고속과 저속에서 서로 다른 장단점을 보인다. 전축 기준 제어는 고속에서 안정적이지만 저속 기동이나 후진 시 불안정해질 수 있고, 후축 기준 제어는 그 반대의 특성을 가진다. 기존 연구에서는 이 두 가지 중 하나를 고정적으로 선택하거나, 속도 등의 조건에 따라 이산적으로 전환(switching)하는 방식을 사용했는데, 이산 전환은 조향 명령의 불연속(jitter)을 유발하여 승차감을 저하시키고 타이어 마모를 가속화하는 문제가 있었다. 특히 코너 진입/퇴출 시 급격한 곡률 변화가 발생하면 경로 추적의 지터(jitter)와 채터링(chattering)이 두드러지며, 이는 자율주행 차량의 상용화에 있어 핵심적인 품질 지표인 승차 안락성(ride comfort)을 크게 훼손한다. 본 연구는 이러한 이산 전환의 문제를 연속적 보간(continuous interpolation)으로 해결하려는 시도이다.</p>
+<h3 id="_6">핵심 방법론/아이디어<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>본 논문은 <strong>무게중심 블렌딩(barycentric blending)</strong>이라는 새로운 개념을 도입하여, 전축의 Stanley 제어기와 후축의 곡률 기반 기하학적 제어기(curvature-based geometric controller)를 연속적으로 혼합한다. 구체적으로, 조향 명령이 적용되는 제어점을 휠베이스 위의 고정된 한 점이 아닌, 전축과 후축 사이를 연속적으로 이동하는 동적 제어점(dynamic control point)으로 설정한다.</p>
+<p>블렌딩 가중치는 주행 상황(속도, 곡률, 전후진 방향 등)에 따라 실시간으로 조정되며, 이를 통해 두 제어기의 장점을 상황에 맞게 최적 비율로 결합할 수 있다. 고속 직진 구간에서는 전축 Stanley의 가중치가 높아져 안정적인 경로 추종이 이루어지고, 저속 회전이나 후진 시에는 후축 곡률 제어기의 가중치가 높아져 기하학적으로 정확한 경로 추적이 가능해진다. 핵심은 이 전환이 연속적(continuous)이라는 것으로, 조향 명령에 불연속이 발생하지 않아 지터와 채터링이 본질적으로 억제된다.</p>
+<p>횡방향 제어와 더불어, 종방향 제어에서도 <strong>곡률 인식 속도 조절(curvature-aware longitudinal control)</strong> 전략을 도입했다. 가상 트랙 경계(virtual track borders)와 레이 트레이싱(ray-tracing)을 결합하여, 전방의 기하학적 제약(예: 급커브)을 가상 장애물 거리로 변환하고 이를 기반으로 차량 속도를 자동 조절한다. 이는 경로의 곡률 정보를 종방향 제어에 직접 반영하여, 급커브 진입 전 자연스러운 감속과 직선 구간에서의 가속을 자동으로 수행한다.</p>
+<pre class="mermaid"><code>graph LR
+    A[경로 정보] --&gt; B[곡률 분석]
+    B --&gt; C{블렌딩 가중치 결정}
+    C --&gt; D[Stanley 전축 제어기]
+    C --&gt; E[곡률 기반 후축 제어기]
+    D --&gt; F[무게중심 블렌딩]
+    E --&gt; F
+    F --&gt; G[연속 조향 명령]
+    B --&gt; H[가상 트랙 경계 + 레이 트레이싱]
+    H --&gt; I[종방향 속도 제어]</code></pre>
+<h3 id="_7">주요 결과 및 분석<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>실험 검증은 시뮬레이션과 실제 자율주행 차량 모두에서 수행되었다. 실차 실험에서는 GPS-RTK, 레이더, 오도메트리, IMU 센서를 장착한 자율주행 차량을 사용했다. 고정 기준점 베이스라인과 비교하여, 동적 블렌딩 접근법은 폐루프 추적에서 궤적 정확도가 개선되었고, 조향 프로파일이 더 매끄러워졌으며, 다양한 주행 맥락에서의 적응성이 향상되었다. 특히 후진 기동(backward maneuver)에서 고정 전축 기준점 방식 대비 현저한 성능 개선을 보여, 저속 주차 시나리오 등에서의 실용성을 입증했다. 코너 진입/퇴출 시 급격한 곡률 변화 구간에서 기존 방식에서 나타나던 조향 지터가 연속 블렌딩을 통해 효과적으로 억제되었으며, 이는 탑승자가 체감할 수 있는 수준의 승차감 개선으로 이어졌다.</p>
+<h3 id="_8">자율주행 분야에서의 시사점<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>이 연구는 자율주행의 "마지막 1%", 즉 기능은 작동하지만 승차 품질이 인간 운전자에 미치지 못하는 문제를 정면으로 다룬다는 점에서 실무적 가치가 높다. 경로 추적의 지터/채터링 억제는 자율주행 택시 서비스(Waymo, Cruise 등)에서 탑승자 만족도를 결정하는 핵심 요소이며, 본 논문의 연속 블렌딩 접근법은 기존 제어 파이프라인에 비교적 적은 수정으로 통합 가능하다는 장점이 있다. Stanley와 Pure Pursuit/곡률 제어기는 이미 많은 자율주행 시스템에서 사용되고 있으므로, 이들을 무게중심 블렌딩으로 결합하는 것은 실용적인 개선 방향이다. 또한 곡률 인식 종방향 제어는 횡방향-종방향 통합 제어의 관점에서 한 단계 진보한 접근으로, 급커브에서의 과속이나 직선에서의 불필요한 감속을 방지하여 에너지 효율과 안전성을 동시에 개선한다. 향후 딥러닝 기반 블렌딩 가중치 학습이나, 더 다양한 도로 환경(비포장, 악천후 등)에서의 검증이 기대된다.</p>
+<blockquote>
+<p>원문: https://arxiv.org/abs/2602.01892</p>
+</blockquote>
+<hr />
+<h2 id="3-a-trajectory-tracking-and-motion-control-framework-for-automated-vehicles-using-adaptive-robust-control-and-machine-learning-sciencedirect">3. A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning — ScienceDirect<a class="headerlink" href="#3-a-trajectory-tracking-and-motion-control-framework-for-automated-vehicles-using-adaptive-robust-control-and-machine-learning-sciencedirect" title="Permanent link">&para;</a></h2>
+<h3 id="_9">배경 및 동기<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>자율주행 차량의 궤적 추적 제어에서 가장 큰 도전은 <strong>불확실성(uncertainty)</strong>의 다층적 존재이다. 차량 동역학 모델의 파라미터 불확실성(타이어 강성, 차량 질량 변화 등), 모델링되지 않은 서브시스템 간의 미스매치(예: 서스펜션-조향 커플링), 그리고 노면 마찰, 횡풍 등의 외부 교란이 동시에 작용한다. 기존의 LQR(Linear Quadratic Regulator)이나 MPC 단독 접근법은 이러한 다층적 불확실성에 대해 제한적인 로버스트성을 보이며, 특히 극한 주행 조건(급커브, 미끄러운 노면, 고속 차선 변경 등)에서 추적 정확도와 주행 안정성이 크게 저하된다. 한편 순수 데이터 기반 접근법(딥러닝 제어)은 학습 데이터 분포 밖의 상황에서 예측 불가능한 행동을 보일 수 있다. 이러한 한계를 극복하기 위해, 모델 기반 로버스트 제어와 머신러닝의 장점을 결합하는 하이브리드 프레임워크가 필요하다. 본 연구는 LQR의 최적 제어 성능에 적응형 로버스트 제어기와 가우시안 프로세스 회귀(GPR)를 결합하여, 명확히 모델링 가능한 동역학에는 최적 제어를, 불확실한 영역에는 적응형 학습을 적용하는 계층적 접근법을 제안한다.</p>
+<h3 id="_10">핵심 방법론/아이디어<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>프레임워크는 세 가지 핵심 기술 요소로 구성된다.</p>
+<p><strong>첫째, 재귀 최소 제곱법(Recursive Least Squares, RLS)을 이용한 시스템 식별이다.</strong> 시변(time-varying) 불확실 파라미터를 가진 공칭 시스템 모델을 실시간으로 정밀하게 식별한다. 이를 통해 차량의 현재 동역학 상태를 지속적으로 업데이트하여, 모델과 실제 사이의 괴리를 최소화한다.</p>
+<p><strong>둘째, 가우시안 프로세스 회귀(GPR)와 베이지안 최적화를 결합한 불확실성 모델링이다.</strong> RLS로 식별된 공칭 모델과 실제 시스템 응답 사이의 오차를 GPR로 모델링하여, 불확실성의 확률적 경계(robust boundary)를 추정한다. 베이지안 최적화는 이 경계를 적응적으로 스케일링하여, 과도한 보수성(excessive conservatism)을 피하면서도 충분한 로버스트성을 확보한다.</p>
+<p><strong>셋째, LQR과 적응형 로버스트 제어기의 모듈러 통합이다.</strong> LQR은 공칭 동역학에 대한 최적 추적 성능을 담당하고, 세 가지 적응형 로버스트 제어기가 각각 파라미터 불확실성, 미모델링 서브시스템 미스매치, 외부 교란을 전담하여 보상한다. 이러한 모듈러 설계를 통해 각 불확실성 소스에 대한 제어 성능을 독립적으로 최적화할 수 있다.</p>
+<p>LMI(선형 행렬 부등식) 기반 슬라이딩 모드 제어(SMC)와 백스테핑 제어(BSC)의 합성(synthesis)이 적응형 학습 전략과 결합되어, 전체적인 제어 성능을 보장한다.</p>
+<pre class="mermaid"><code>graph TD
+    A[차량 센서 데이터] --&gt; B[RLS 시스템 식별]
+    B --&gt; C[공칭 모델 업데이트]
+    C --&gt; D[LQR 최적 제어기]
+    A --&gt; E[시스템 응답]
+    E --&gt; F[오차 = 실제 - 공칭]
+    F --&gt; G[GPR 불확실성 모델링]
+    G --&gt; H[베이지안 최적화]
+    H --&gt; I[로버스트 경계 적응 스케일링]
+    I --&gt; J[적응형 로버스트 제어기 3종]
+    D --&gt; K[통합 제어 명령]
+    J --&gt; K
+    K --&gt; L[차량 액추에이터]</code></pre>
+<h3 id="_11">주요 결과 및 분석<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>MATLAB/Simulink와 CarSim 공동 플랫폼에서의 시뮬레이션 및 실차 실험을 통해 검증이 수행되었다. 제안된 방법론은 추적 정확도(tracking accuracy), 주행 안정성(driving stability), 로버스트 성능(robust performance)을 종합적으로 크게 개선하는 것으로 나타났다. 특히 극한 주행 시나리오에서의 실현 가능성(feasibility)이 시뮬레이션과 실차 실험 모두에서 검증되었다는 점이 주목할 만하다. GPR 기반 불확실성 모델링이 기존의 고정 로버스트 경계(fixed robust bound) 대비 더 타이트한 제어를 가능하게 하여, 불필요한 보수적 제어를 줄이면서도 안전성을 유지했다. RLS 기반 실시간 모델 업데이트는 타이어 상태 변화나 적재 하중 변동 같은 느린 파라미터 변화에도 효과적으로 대응했다. 실차 실험에서 시뮬레이션 결과와의 일관성이 확인되어, 시뮬레이션-실차 간극(sim-to-real gap)이 적은 것으로 평가되었다.</p>
+<h3 id="_12">자율주행 분야에서의 시사점<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>이 연구는 모델 기반 제어와 데이터 기반 학습의 결합이라는 최근 자율주행 제어 연구의 핵심 트렌드를 대표하는 사례이다. 순수 모델 기반 접근의 한계(불완전한 모델링)와 순수 데이터 기반 접근의 한계(분포 외 상황에서의 불안정성)를 동시에 극복하려는 시도로, Tesla, Waymo 등 주요 자율주행 기업들이 추구하는 방향과 일치한다. 특히 GPR의 확률적 불확실성 추정은 안전 임계 시스템(safety-critical system)에서의 신뢰도 정량화에 직접 활용될 수 있으며, 베이지안 최적화를 통한 적응적 튜닝은 다양한 차량 플랫폼과 운행 환경에 대한 확장성을 제공한다. LMI-SMC-BSC의 합성은 이론적으로 안정성 증명이 가능하여 기능 안전(functional safety) 인증에 유리한 구조이다. 향후 이 프레임워크가 엔드투엔드(end-to-end) 자율주행 시스템의 저수준 제어 모듈로 통합되어, 상위 플래너에서 생성되는 노이즈가 포함된 궤적에 대해서도 로버스트한 추적 성능을 보장하는 역할을 할 수 있을 것으로 기대된다.</p>
+<blockquote>
+<p>원문: https://www.sciencedirect.com/science/article/abs/pii/S0967066125004484</p>
+</blockquote>
+<hr />
+<h2 id="4-optimized-adaptive-mpc-for-lateral-control-of-autonomous-vehicles-arxiv">4. Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles — arXiv<a class="headerlink" href="#4-optimized-adaptive-mpc-for-lateral-control-of-autonomous-vehicles-arxiv" title="Permanent link">&para;</a></h2>
+<h3 id="_13">배경 및 동기<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>모델 예측 제어(MPC)는 자율주행 차량의 횡방향 제어에서 가장 널리 연구되는 방법론 중 하나이다. MPC는 미래 상태를 예측하고 제약 조건을 체계적으로 처리할 수 있다는 장점이 있지만, 실제 적용에서 몇 가지 근본적인 문제가 있다. 첫째, 기존의 많은 MPC 구현은 고정된 종방향 속도를 가정하여 상태 공간 모델을 구성하는데, 실제 주행에서 차량 속도는 지속적으로 변하므로 모델-실제 불일치가 발생한다. 둘째, 예측 구간(prediction horizon), 제어 구간(control horizon), 비용 함수의 가중 행렬 등 MPC 하이퍼파라미터의 튜닝이 성능에 결정적인 영향을 미치지만, 최적 파라미터 결정에 대한 체계적 방법론이 부족하다. 셋째, 긴 예측 구간을 사용하면 추적 정확도는 개선되지만 계산 부담이 급격히 증가하여 실시간 구현이 어려워진다. 이러한 문제들은 특히 고속 차선 변경이나 횡풍과 같은 외부 교란 상황에서 MPC의 실질적 성능을 제한하는 요인이 된다.</p>
+<h3 id="_14">핵심 방법론/아이디어<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>본 논문은 세 가지 혁신을 통해 기존 MPC의 한계를 극복한다.</p>
+<p><strong>첫째, 적응형 상태 행렬 업데이트(Adaptive State Matrix Update)이다.</strong> 선형화된 2자유도 자전거 모델(2-DOF bicycle model)의 이산 상태 행렬 A_k를 매 제어 주기마다 현재 측정된 종방향 속도로 갱신한다. 상태 벡터는 횡방향 속도, 요각, 요레이트, 횡방향 위치의 4개 요소로 구성되며, 적분기(integrator)를 추가하여 정상 상태 오차를 제거한다. 이를 통해 3~27 m/s의 넓은 속도 범위에서 모델 정확도를 유지한다.</p>
+<p><strong>둘째, 라게르 함수(Laguerre function) 근사를 통한 계산 효율화이다.</strong> 제어 시퀀스를 직교 라게르 기저 함수(orthogonal Laguerre basis functions)로 근사하여, N=5개의 항만으로 긴 예측 구간(Np=45)을 구현한다. 이를 통해 제어 파라미터 수를 Nc에서 N으로 줄여 계산 부담을 대폭 감소시키면서도 긴 예측 구간의 장점(정확한 미래 예측)을 유지한다. 구속 최적화 문제는 Hildreth의 QP(Quadratic Programming) 방법으로 풀며, 조향각 ±π/6 rad, 조향 변화율 ±π/12 rad의 제약 조건을 처리한다.</p>
+<p><strong>셋째, 개선된 입자 군집 최적화(Improved PSO)를 통한 하이퍼파라미터 자동 튜닝이다.</strong> 예측/제어 구간, 비용 함수 가중 행렬, 라게르 항 수를 동시에 최적화한다. 기존 PSO 대비 지수 감쇠(exponential decay) 관성 가중치와 진행률 기반 인지/사회 계수 적응(phase-dependent cognitive/social coefficient adaptation)을 도입하여 수렴 속도와 전역 탐색 능력을 개선했다. 구형 함수(sphere function) 벤치마크에서 41세대 만에 적합도 10⁻³에 도달하여, 경쟁 PSO 변형(적합도 2.1, 3.11)을 크게 능가했다.</p>
+<h3 id="_15">주요 결과 및 분석<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>네 가지 시나리오에서 기존 MPC 및 Pure Pursuit와 비교 검증했다. 이중 차선 변경(일정 속도 9 m/s)에서 적응형 MPC의 MSE는 <strong>0.097</strong>로, 기존 MPC(0.422)와 Pure Pursuit(0.482) 대비 각각 77%, 80% 개선을 달성했다. 속도 변화가 있는 이중 차선 변경에서는 MSE 0.124로, 기존 MPC(0.489)보다 75% 개선되었으며 Pure Pursuit는 기동을 완료하지 못했다. 일반 궤적(11 m/s)에서는 MSE 10.79 대 21.234(기존 MPC), 76.639(Pure Pursuit)로 확연한 차이를 보였다. 가장 인상적인 결과는 횡풍 교란 실험으로, 적응형 MPC는 교란 하에서도 안정적인 궤적 추적을 유지한 반면, 비적응형 MPC는 특정 풍속에서 발산(divergence)했다. 샘플링 시간 0.1초에서의 실시간 실행 가능성도 확인되었다.</p>
+<h3 id="_16">자율주행 분야에서의 시사점<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>이 연구의 가장 큰 실무적 기여는 MPC의 "튜닝 지옥(tuning hell)"을 자동화한 것이다. 자율주행 개발 현장에서 MPC 파라미터 튜닝은 경험이 풍부한 엔지니어도 상당한 시간을 투자해야 하는 작업인데, PSO 기반 자동 최적화는 이 과정을 체계화한다. 적응형 상태 행렬 업데이트는 고속도로 진입/퇴출 시 속도가 크게 변하는 상황이나, 도심 정체-가속 반복 상황에서 특히 유효하다. 라게르 함수 근사를 통한 계산 효율화는 차량 탑재 컴퓨팅 자원이 제한된 양산 환경에서의 적용 가능성을 높인다. 다만 2-DOF 자전거 모델의 본질적 한계로 인해 극한 주행(고속 급회전, 미끄러운 노면 등)에서의 성능은 추가 검증이 필요하며, 비선형 타이어 모델이나 롤 동역학을 포함하는 확장이 향후 연구 방향이 될 것이다. 또한 PSO 최적화가 온라인이 아닌 오프라인에서 수행되므로, 도로 환경 변화에 따른 실시간 재튜닝 기능의 추가도 고려할 만하다.</p>
+<blockquote>
+<p>원문: https://arxiv.org/abs/2509.17215</p>
+</blockquote>
+<hr />
+<h2 id="5-safe-and-real-time-consistent-planning-for-autonomous-vehicles-in-partially-observed-environments-via-parallel-consensus-optimization-arxiv-ieee-tits">5. Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization — arXiv / IEEE TITS<a class="headerlink" href="#5-safe-and-real-time-consistent-planning-for-autonomous-vehicles-in-partially-observed-environments-via-parallel-consensus-optimization-arxiv-ieee-tits" title="Permanent link">&para;</a></h2>
+<h3 id="_17">배경 및 동기<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p>자율주행 차량의 궤적 계획(trajectory planning)에서 <strong>시간적 일관성(temporal consistency)</strong>은 종종 간과되지만 극히 중요한 특성이다. 시간적 일관성이란 연속된 계획 주기에서 생성되는 궤적이 급격하게 변하지 않고 매끄럽게 이어지는 것을 의미한다. 현실의 자율주행 시스템에서 인식(perception) 모듈은 부분 관측(partial observation) 환경에서 작동하며, 센서 노이즈, 가려짐(occlusion), 탐지 실패 등으로 인해 주변 환경에 대한 정보가 불완전하다. 이러한 인식 불확실성이 플래너에 전달되면, 매 계획 주기마다 장애물 추정이 변동하여 궤적이 진동(oscillation)하는 현상이 발생한다. 이 궤적 진동은 하위 제어 모듈로 전파되어 조향/가감속의 지터(jitter)를 유발하고, 탑승자에게 불안감을 주며, 주변 교통 참여자에게도 예측 불가능한 행동으로 인식되어 안전성을 저해한다. 기존의 궤적 최적화 방법들은 안전성과 실시간성에 집중하는 반면, 시간적 일관성을 명시적으로 다루는 연구는 상대적으로 부족했다. 본 논문은 안전성, 실시간성, 그리고 시간적 일관성을 동시에 달성하는 통합 프레임워크를 제안한다.</p>
+<h3 id="_18">핵심 방법론/아이디어<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>제안된 CPTO(Consistent Parallel Trajectory Optimization) 프레임워크는 세 가지 핵심 모듈로 구성된다.</p>
+<p><strong>첫째, 합의 안전 장벽 모듈(Consensus Safety Barrier Module)이다.</strong> 이산 시간 장벽 함수(discrete-time barrier function) 이론을 활용하여, 시공간(spatiotemporal) 궤적 공간 내에서 잠재적 장애물 배치(obstacle configuration) 전반에 걸쳐 신뢰성 있는 안전 보장을 제공한다. 부분 관측 환경에서 장애물의 실제 위치는 불확실하므로, 여러 가능한 환경 구성을 동시에 고려하여 모든 경우에 안전한 궤적을 생성한다. 장벽 함수는 안전 영역의 경계를 수학적으로 정의하며, 궤적이 이 경계를 침범하지 않도록 제약 조건을 형성한다.</p>
+<p><strong>둘째, 양-볼록(bi-convex) 최적화 문제의 분해이다.</strong> 전체 궤적 최적화 문제를 양-볼록 구조로 정식화하여, 이를 일련의 저차원 이차 프로그래밍(QP) 부문제로 분해한다. 각 부문제는 특정 환경 구성에 대한 궤적 최적화에 해당하며, 낮은 차원 덕분에 빠르게 풀 수 있다. 이 분해가 실시간 실행의 핵심 enabler이다.</p>
+<p><strong>셋째, 합의 ADMM(Alternating Direction Method of Multipliers)을 통한 병렬 최적화이다.</strong> 분해된 각 부문제를 병렬로 풀되, 핵심적인 합의(consensus) 메커니즘을 도입한다. 각 후보 궤적은 서로 다른 환경 구성에 대응하지만, <strong>공통의 합의 궤적 세그먼트(consensus trajectory segment)</strong>를 공유한다. 이 합의 세그먼트가 실제 차량에 적용되는 최종 궤적이 되며, 여러 환경 구성에 걸쳐 안전하고 일관된 주행 행동을 보장한다. 합의 메커니즘은 시간적 일관성의 핵심으로, 인식 불확실성에 의한 궤적 진동을 본질적으로 억제한다.</p>
+<pre class="mermaid"><code>graph TD
+    A[부분 관측 환경] --&gt; B[다중 장애물 구성 생성]
+    B --&gt; C1[후보 궤적 1 최적화]
+    B --&gt; C2[후보 궤적 2 최적화]
+    B --&gt; C3[후보 궤적 N 최적화]
+    C1 --&gt; D[합의 ADMM]
+    C2 --&gt; D
+    C3 --&gt; D
+    D --&gt; E[합의 궤적 세그먼트]
+    F[안전 장벽 함수] --&gt; C1
+    F --&gt; C2
+    F --&gt; C3
+    E --&gt; G[차량 제어 명령]</code></pre>
+<h3 id="_19">주요 결과 및 분석<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>합성 데이터셋과 실세계 교통 데이터셋 모두에서, 부분 관측 환경의 다양한 주행 과제에 걸쳐 최신(state-of-the-art) 베이스라인과 광범위한 비교 실험이 수행되었다. CPTO는 안전성과 일관성 모두에서 개선된 성능을 보였으며, IEEE Transactions on Intelligent Transportation Systems(2025)에 게재되어 학술적 검증을 거쳤다. 합의 메커니즘을 통해 인식 불확실성이 변동하는 상황에서도 궤적의 시간적 일관성이 유지되었으며, 병렬 QP 분해를 통해 실시간 실행이 가능한 수준의 계산 시간을 달성했다. 특히 밀집 교통 환경에서 인식 모듈의 탐지 결과가 프레임마다 변동하는 현실적 시나리오에서, 기존 방법 대비 궤적의 부드러움(smoothness)과 안전 마진(safety margin)이 동시에 개선된 것이 핵심 성과이다.</p>
+<h3 id="_20">자율주행 분야에서의 시사점<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<p>시간적 일관성은 자율주행의 "숨겨진 품질 지표"로, 기능 안전(functional safety)이나 추적 정확도만큼 중시되지는 않지만 실제 탑승 경험에 결정적인 영향을 미친다. 본 연구의 CPTO 프레임워크는 이 문제를 최적화 수준에서 근본적으로 해결하려는 시도로, 특히 엔드투엔드 자율주행 시스템에서 상위 플래너의 출력이 불안정할 때 하위 제어 모듈에 미치는 악영향을 완화하는 데 직접 적용 가능하다. 합의 ADMM의 병렬 구조는 GPU 가속에 친화적이어서, 현대 자율주행 컴퓨팅 플랫폼(NVIDIA DRIVE Orin/Thor 등)에서의 효율적 구현이 가능하다. 인식 불확실성을 명시적으로 고려하는 점은 Waymo, Cruise 등이 경험하는 실제 운행 환경의 문제를 직접 다루는 것이며, 단순히 "잘 추적한다"를 넘어 "일관되게 잘 추적한다"는 더 높은 수준의 제어 품질을 지향한다. 향후 강화학습 기반 플래너와의 통합이나, V2X 통신을 활용한 불확실성 감소와의 결합이 흥미로운 연구 방향이 될 것이다.</p>
+<blockquote>
+<p>원문: https://arxiv.org/abs/2409.10310</p>
+</blockquote>
+<hr />
+<h2 id="_21">참고 링크 모음<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2604.01790">Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving</a></li>
+<li><a href="https://arxiv.org/abs/2602.01892">Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study</a></li>
+<li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0967066125004484">A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning</a></li>
+<li><a href="https://arxiv.org/abs/2509.17215">Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles</a></li>
+<li><a href="https://arxiv.org/abs/2409.10310">Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
