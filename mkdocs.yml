@@ -65,5 +65,6 @@ plugins:
 nav:
   - Home: index.md
   - Reports:
+        - "2026-04-04 — robust trajectory tracking control uncertain reference autonomous driving, mpc chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory": reports/2026-04-04_robust-trajectory-tracking-control-uncertain-reference-autonomous-driving_mpc-chattering-suppression-trajectory-replanning-vehicle-control_lateral-longitudinal-control-noisy-trajectory.md
         - "2026-04-04 — autonomous driving, vla, ai foundation model": reports/2026-04-04_autonomous-driving_vla_ai-foundation-model.md
   - 설정 가이드: guide.md

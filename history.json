@@ -118,5 +118,35 @@
     "title": "Mobileye CES 2026: Dual-Thinking Architecture and ACI",
     "url": "https://www.mobileye.com/blog/takeaways-from-the-mobileye-press-conference-with-ceo-prof-amnon-shashua-at-ces-2026/",
     "source": "Blog"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Set-Theoretic Receding Horizon Control for Obstacle Avoidance and Overtaking in Autonomous Highway Driving",
+    "url": "https://arxiv.org/abs/2604.01790",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Path Tracking with Dynamic Control Point Blending for Autonomous Vehicles: An Experimental Study",
+    "url": "https://arxiv.org/abs/2602.01892",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "A Trajectory Tracking and Motion Control Framework for Automated Vehicles Using Adaptive Robust Control and Machine Learning",
+    "url": "https://www.sciencedirect.com/science/article/abs/pii/S0967066125004484",
+    "source": "Semantic Scholar"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Optimized Adaptive MPC for Lateral Control of Autonomous Vehicles",
+    "url": "https://arxiv.org/abs/2509.17215",
+    "source": "arXiv"
+  },
+  {
+    "date": "2026-04-04",
+    "title": "Safe and Real-Time Consistent Planning for Autonomous Vehicles in Partially Observed Environments via Parallel Consensus Optimization",
+    "url": "https://arxiv.org/abs/2409.10310",
+    "source": "arXiv"
   }
 ]
