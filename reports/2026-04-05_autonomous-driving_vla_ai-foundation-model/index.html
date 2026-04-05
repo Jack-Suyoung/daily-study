@@ -1,0 +1,1445 @@
+
+<!doctype html>
+<html lang="ko" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="자율주행 AI 기술 큐레이션 리포트">
+      
+      
+      
+      
+        <link rel="prev" href="../..">
+      
+      
+        <link rel="next" href="../2026-04-04_robust-trajectory-tracking-control-uncertain-reference-autonomous-driving_mpc-chattering-suppression-trajectory-replanning-vehicle-control_lateral-longitudinal-control-noisy-trajectory/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.3">
+    
+    
+      
+        <title>2026-04-05 — autonomous driving, vla, ai foundation model - Daily Study</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Noto+Sans+KR:300,300i,400,400i,700,700i%7CJetBrains+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Noto Sans KR";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#daily-study-report-2026-04-05" class="md-skip">
+          콘텐츠로 이동
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="상단/헤더">
+    <a href="../.." title="Daily Study" class="md-header__button md-logo" aria-label="Daily Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Daily Study
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              2026-04-05 — autonomous driving, vla, ai foundation model
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="다크 모드"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="다크 모드" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="라이트 모드"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="라이트 모드" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="검색" placeholder="검색" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="검색">
+        
+        <button type="reset" class="md-search__icon md-icon" title="지우기" aria-label="지우기" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            검색 초기화
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="탭" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="./" class="md-tabs__link">
+          
+  
+  
+  Reports
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../guide/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  설정 가이드
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="네비게이션" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Daily Study" class="md-nav__button md-logo" aria-label="Daily Study" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Daily Study
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reports
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reports
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-05 — autonomous driving, vla, ai foundation model
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-05 — autonomous driving, vla, ai foundation model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#keywords-autonomous-driving-vla-vision-language-action-ai-foundation-model-end-to-end-driving-world-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keywords: autonomous driving, VLA (Vision-Language-Action), AI foundation model, end-to-end driving, world model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-vla-jepa-enhancing-vision-language-action-model-with-latent-world-model-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-drivepi-spatial-aware-4d-mllm-for-unified-autonomous-driving-cvpr-2026-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving — CVPR 2026 / GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving — CVPR 2026 / GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-recogdrive-a-reinforced-cognitive-framework-for-end-to-end-autonomous-driving-iclr-2026-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving — ICLR 2026 / GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving — ICLR 2026 / GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gen-1-scaling-embodied-foundation-models-to-mastery-generalist-ai-blog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GEN-1: Scaling Embodied Foundation Models to Mastery — Generalist AI Blog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. GEN-1: Scaling Embodied Foundation Models to Mastery — Generalist AI Blog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-bayesianvla-bayesian-decomposition-of-vision-language-action-models-via-latent-action-queries-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. BayesianVLA: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. BayesianVLA: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        참고 링크 모음
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-04-04_robust-trajectory-tracking-control-uncertain-reference-autonomous-driving_mpc-chattering-suppression-trajectory-replanning-vehicle-control_lateral-longitudinal-control-noisy-trajectory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-04 — robust trajectory tracking control uncertain reference autonomous driving, mpc chattering suppression trajectory replanning vehicle control, lateral longitudinal control noisy trajectory
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../2026-04-04_autonomous-driving_vla_ai-foundation-model/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2026-04-04 — autonomous driving, vla, ai foundation model
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    설정 가이드
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="목차">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      목차
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#keywords-autonomous-driving-vla-vision-language-action-ai-foundation-model-end-to-end-driving-world-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keywords: autonomous driving, VLA (Vision-Language-Action), AI foundation model, end-to-end driving, world model
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-vla-jepa-enhancing-vision-language-action-model-with-latent-world-model-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-drivepi-spatial-aware-4d-mllm-for-unified-autonomous-driving-cvpr-2026-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving — CVPR 2026 / GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving — CVPR 2026 / GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-recogdrive-a-reinforced-cognitive-framework-for-end-to-end-autonomous-driving-iclr-2026-github" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving — ICLR 2026 / GitHub
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving — ICLR 2026 / GitHub">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-gen-1-scaling-embodied-foundation-models-to-mastery-generalist-ai-blog" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. GEN-1: Scaling Embodied Foundation Models to Mastery — Generalist AI Blog
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. GEN-1: Scaling Embodied Foundation Models to Mastery — Generalist AI Blog">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-bayesianvla-bayesian-decomposition-of-vision-language-action-models-via-latent-action-queries-arxiv" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. BayesianVLA: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries — arXiv
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. BayesianVLA: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries — arXiv">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        배경 및 동기
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_18" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        핵심 방법론/아이디어
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_19" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        주요 결과 및 분석
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_20" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        자율주행 분야에서의 시사점
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_21" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        참고 링크 모음
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="daily-study-report-2026-04-05">Daily Study Report — 2026-04-05<a class="headerlink" href="#daily-study-report-2026-04-05" title="Permanent link">&para;</a></h1>
+<h2 id="keywords-autonomous-driving-vla-vision-language-action-ai-foundation-model-end-to-end-driving-world-model">Keywords: autonomous driving, VLA (Vision-Language-Action), AI foundation model, end-to-end driving, world model<a class="headerlink" href="#keywords-autonomous-driving-vla-vision-language-action-ai-foundation-model-end-to-end-driving-world-model" title="Permanent link">&para;</a></h2>
+<blockquote>
+<p>자동 생성된 기술 큐레이션 리포트입니다. 총 5개의 자료를 수집했습니다.</p>
+</blockquote>
+<hr />
+<h2 id="1-vla-jepa-enhancing-vision-language-action-model-with-latent-world-model-arxiv">1. VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model — arXiv<a class="headerlink" href="#1-vla-jepa-enhancing-vision-language-action-model-with-latent-world-model-arxiv" title="Permanent link">&para;</a></h2>
+<h3 id="_1">배경 및 동기<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
+<p>인터넷 규모의 비디오 데이터로부터 Vision-Language-Action(VLA) 정책을 사전학습하는 접근법은 로봇 학습 분야에서 매우 매력적인 방향으로 부상해왔다. 로봇 상호작용 데이터는 수집 비용이 높고 범위가 제한적인 반면, 라벨 없는 비디오 데이터는 풍부하고 다양하여 시간적으로 확장된 변화에 대한 풍부한 시연을 제공하기 때문이다. 이러한 배경에서 LAPA, UniVLA, villa-X 등 다양한 잠재 행동(latent action) 사전학습 방법론이 제안되어 왔다. 그러나 기존의 잠재 행동 학습 목적함수는 본질적으로 <strong>픽셀 변화에 고착</strong>되는 심각한 문제를 갖고 있다. 구체적으로 네 가지 실패 모드가 반복적으로 관찰된다: (1) 픽셀 수준 목적함수가 행동이 아닌 외형에 편향된 표현을 학습하고, (2) 실제 영상에서 카메라 움직임과 배경 변화 같은 노이즈 모션이 증폭되며, (3) 미래 관측값이 입력으로 함께 사용되어 정보 누출(information leakage)로 인한 단축경로가 발생하고, (4) 이를 완화하기 위한 다단계 학습 파이프라인이 복잡하고 불안정하다. 이 모든 문제는 하나의 근본 원인으로 귀결된다: 기존 목적함수가 암묵적으로 픽셀 변화에 묶여 있어, 예측적이지만 행동 중심적이지 않은 동역학을 학습한다는 것이다.</p>
+<h3 id="_2">핵심 방법론/아이디어<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
+<p>VLA-JEPA는 JEPA(Joint-Embedding Predictive Architecture) 스타일의 사전학습 프레임워크를 VLA 정책에 맞춤 설계한 모델이다. 핵심 아이디어는 <strong>누출 없는 상태 예측(leakage-free state prediction)</strong>이다. 학습 시 타겟 비디오 인코더(V-JEPA2 기반)가 미래 프레임으로부터 잠재 표현을 생성하되, 학생 경로(VLM 백본, Qwen3-VL 사용)는 현재 관측값만을 입력으로 받는다. 미래 정보는 오직 학습 타겟으로만 사용되고 입력으로는 절대 제공되지 않아, 잠재 행동이 미래 프레임 자체를 인코딩하는 단축경로를 원천 차단한다.</p>
+<p>아키텍처는 다음과 같이 구성된다. VLM 백본에 학습 가능한 특수 토큰 <code>⟨latent_i⟩</code>와 <code>⟨action⟩</code>을 도입하여, VLM이 초기 시점의 다시점 관측과 언어 지시를 조건으로 잠재 행동 표현을 추출한다. 이후 자기회귀 트랜스포머 기반 월드 모델이 잠재 상태와 잠재 행동을 조건으로 다음 상태 청크를 예측한다. 시간적 인과 어텐션 메커니즘을 적용하여 각 시간 단계 내에서는 양방향 어텐션을, 시간 단계 간에는 인과 어텐션만을 허용한다. 행동 예측을 위해서는 조건부 플로우 매칭(Conditional Flow Matching) 기반 행동 헤드를 사용하여 연속적인 행동 궤적 분포를 모델링한다.</p>
+<pre class="mermaid"><code>graph LR
+    A[현재 관측 + 언어지시] --&gt; B[VLM 백본&lt;br/&gt;Qwen3-VL]
+    B --&gt; C[Latent Action 토큰]
+    D[미래 프레임] --&gt; E[V-JEPA2 인코더&lt;br/&gt;frozen]
+    E --&gt; F[타겟 잠재 상태]
+    C --&gt; G[월드 모델&lt;br/&gt;상태 예측]
+    F -.-&gt;|정렬 손실| G
+    C --&gt; H[Flow Matching&lt;br/&gt;Action Head]
+    H --&gt; I[행동 궤적 출력]</code></pre>
+<p>학습은 두 단계로 간결하게 진행된다: (1) JEPA 사전학습(Something-Something-v2 인간 비디오 220K + DROID 로봇 데이터 76K), (2) 행동 헤드 미세조정. 기존 3단계 이상의 복잡한 파이프라인과 달리 단일 단계 사전학습만으로 충분하다.</p>
+<h3 id="_3">주요 결과 및 분석<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p>VLA-JEPA는 LIBERO 벤치마크에서 평균 성공률 97.2%를 달성하여 π₀.5(96.9%), OpenVLA-OFT(97.1%)를 포함한 모든 기존 방법을 상회하는 최고 성능을 기록했다. 특히 LIBERO-10 난이도에서 95.8%로 기존 최고인 OpenVLA-OFT(94.5%)를 크게 앞섰다. SimplerEnv 벤치마크에서는 Google Robot 평균 65.2%로 1위, WidowX Robot에서 57.3%로 공동 2위를 기록했다. 주목할 점은 villa-X가 VLA-JEPA 대비 100배 이상의 학습 데이터를 사용했음에도 VLA-JEPA가 경쟁력 있는 결과를 달성했다는 것이다.</p>
+<p>LIBERO-Plus OOD 벤치마크에서 가장 두드러진 성과를 보였는데, 7개 교란 차원 중 5개에서 최고 성능을 달성하며 평균 79.5%를 기록했다. 이는 2위인 OpenVLA-OFT(69.6%)를 약 10%p 상회하는 수치로, 인간 비디오로부터 학습한 잠재 행동이 강건성과 일반화에 크게 기여함을 보여준다. 실세계 Franka 로봇 실험에서도 in-distribution과 물체 배치 OOD 설정 모두에서 π₀ 및 π₀.5를 상회하는 SOTA 성능을 달성했다.</p>
+<h3 id="_4">자율주행 분야에서의 시사점<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p>VLA-JEPA의 접근법은 자율주행에 직접적인 시사점을 제공한다. 첫째, JEPA 기반 잠재 공간 예측은 카메라 움직임과 배경 변화에 강건한 표현을 학습하므로, 자율주행 환경의 다양한 조명, 날씨, 도로 조건 변화에 대한 강건성 향상에 기여할 수 있다. 둘째, 인간 비디오(주행 영상)로부터 행동 라벨 없이도 유의미한 동역학 표현을 학습할 수 있어, 대규모 주행 비디오 데이터를 활용한 자율주행 정책 사전학습의 효율성을 크게 높일 수 있다. 셋째, 기존 VLA 기반 자율주행 모델들(OpenDriveVLA, DriveVLA-W0 등)이 겪는 정보 누출 문제를 근본적으로 해결하는 방법론을 제시한다. 특히 end-to-end 자율주행에서 월드 모델과 VLA를 통합하는 최근 트렌드(VLAW, UniWorldVLA 등)에 있어, VLA-JEPA의 누출 방지 설계는 더 안정적이고 신뢰할 수 있는 학습 파이프라인의 기반이 될 수 있다.</p>
+<blockquote>
+<p>원문: https://arxiv.org/abs/2602.10098</p>
+</blockquote>
+<hr />
+<h2 id="2-drivepi-spatial-aware-4d-mllm-for-unified-autonomous-driving-cvpr-2026-github">2. DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving — CVPR 2026 / GitHub<a class="headerlink" href="#2-drivepi-spatial-aware-4d-mllm-for-unified-autonomous-driving-cvpr-2026-github" title="Permanent link">&para;</a></h2>
+<h3 id="_5">배경 및 동기<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>자율주행 시스템은 전통적으로 인지(perception), 예측(prediction), 계획(planning)이라는 모듈화된 파이프라인으로 구성되어 왔다. 최근 Vision-Action(VA) 모델과 Vision-Language-Action(VLA) 모델이 end-to-end 자율주행의 새로운 패러다임으로 부상했지만, 두 접근법은 각각 명확한 한계를 갖고 있다. VA 모델은 정밀한 3D 인지와 행동 생성에 강점이 있으나 언어적 이해와 해석 가능성이 부족하고, VLA 모델은 자연어 기반의 장면 이해와 추론에 뛰어나지만 세밀한 3D 공간 인지 능력이 약하다. 기존 연구들은 이 두 패러다임을 별도로 발전시켜 왔으며, 이를 단일 프레임워크에서 통합하려는 시도는 거의 없었다. 또한 대부분의 VLA 기반 자율주행 모델은 3B~7B 규모의 대형 모델을 사용하여 실시간 추론에 대한 실용성 문제가 있었다.</p>
+<h3 id="_6">핵심 방법론/아이디어<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<p>DrivePI는 <strong>VA와 VLA 패러다임을 최초로 통합한 프레임워크</strong>로, 거친 수준의 언어적 공간 이해와 정밀한 3D 인지 능력을 하나의 모델에서 구현한다. 핵심 설계는 단 0.5B 파라미터의 소형 MLLM 백본(Qwen2.5 기반)에 <strong>이중 헤드(Dual-Head) 구조</strong>를 적용한 것이다.</p>
+<p>아키텍처는 네 가지 통합 태스크를 병렬적으로 수행한다: (1) <strong>공간 이해(Spatial Understanding)</strong>: 언어를 통한 거친 수준의 장면 파악, (2) <strong>3D 인지(3D Perception)</strong>: 다시점 센서 데이터로부터의 점유 그리드(occupancy grid) 추정, (3) <strong>예측(Prediction)</strong>: 동적 환경에 대한 점유 흐름(occupancy flow) 예측, (4) <strong>계획(Planning)</strong>: 자율주행 차량의 행동 출력 생성. 텍스트 헤드와 비전 헤드가 동시에 작동하여, 언어 기반 질의응답과 3D 점유 맵 추정을 단일 포워드 패스에서 처리한다.</p>
+<pre class="mermaid"><code>graph TD
+    A[카메라 이미지 + LiDAR] --&gt; B[Qwen2.5 MLLM&lt;br/&gt;0.5B 파라미터]
+    B --&gt; C[텍스트 헤드]
+    B --&gt; D[비전 헤드]
+    C --&gt; E[공간 이해 QA]
+    C --&gt; F[계획 추론]
+    D --&gt; G[3D 점유 그리드]
+    D --&gt; H[점유 흐름 예측]</code></pre>
+<p>데이터 파이프라인은 세 단계 어노테이션 과정을 거친다: InternVL3-78B를 활용한 캡션 생성, 4D 공간 QA 생성(텍스트-점유/텍스트-흐름 질의응답 쌍), 미래 궤적 기반 계획 추론 QA 생성. 이를 통해 카메라 이미지와 LiDAR 포인트 클라우드의 다중 모달 센서 융합을 달성하며, LiDAR가 제공하는 고정밀 3D 기하 정보가 카메라 영상을 보완한다.</p>
+<h3 id="_7">주요 결과 및 분석<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<p>DrivePI는 모든 평가 축에서 인상적인 성능을 기록했다. 3D 점유 추정에서 OpenOcc 벤치마크 기준 RayIoU 49.3으로 기존 최고(FB-OCC, 39.0 추정) 대비 10.3 포인트 향상을 달성했다. 점유 흐름 예측에서는 mAVE 0.509로 기존 0.591 대비 유의미한 개선을 보였다. 계획 성능에서는 L2 오차 0.49m(ego status 사용 시)로 VAD(0.72m) 대비 32% 감소했으며, 충돌률은 ORION(0.37%) 대비 70% 감소한 0.11%를 기록했다.</p>
+<p>언어 이해 측면에서도 nuScenes-QA 평균 정확도 60.7%로 OpenDriveVLA-7B(58.2%) 대비 2.5%p 우위를 보였다. 주목할 점은 DrivePI가 0.5B 파라미터라는 극히 소형 모델로 3~7B 규모의 경쟁 모델들을 압도한다는 것이다. 절제 연구에서 텍스트 헤드 단독 시 QA 정확도 61.2%, 비전 헤드 단독 시 RayIoU 47.5를 달성하나, 두 헤드를 결합하면 RayIoU 49.3 + QA 60.7%라는 시너지 효과가 나타남을 확인했다.</p>
+<h3 id="_8">자율주행 분야에서의 시사점<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
+<p>DrivePI는 자율주행 실무에 있어 세 가지 중대한 시사점을 제시한다. 첫째, <strong>실시간 배포 가능성</strong>이다. 0.5B 파라미터로 기존 대형 모델을 능가하는 성능을 달성함으로써, 차량 탑재 컴퓨팅 유닛에서의 실시간 추론이 현실적으로 가능해졌다. 이는 NVIDIA Orin이나 Qualcomm Ride 같은 차량용 SoC에서의 양산 적용 가능성을 크게 높인다. 둘째, <strong>해석 가능성과 안전성</strong>의 동시 달성이다. 언어 기반 추론과 정밀 3D 인지를 동시에 수행함으로써, 시스템의 판단 근거를 자연어로 설명할 수 있어 안전 검증과 규제 대응에 유리하다. 셋째, <strong>LiDAR-카메라 융합의 새로운 패러다임</strong>을 제시한다. 기존 BEV 기반 융합과 달리 MLLM 프레임워크 내에서 자연스러운 다중 모달 통합을 달성하여, Tesla의 비전 전용 접근법과 Waymo의 다중 센서 접근법 사이의 최적점을 찾아낸 것으로 평가된다. CVPR 2026 발표를 통해 업계의 즉각적인 관심이 예상된다.</p>
+<blockquote>
+<p>원문: https://github.com/happinesslz/DrivePI</p>
+</blockquote>
+<hr />
+<h2 id="3-recogdrive-a-reinforced-cognitive-framework-for-end-to-end-autonomous-driving-iclr-2026-github">3. ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving — ICLR 2026 / GitHub<a class="headerlink" href="#3-recogdrive-a-reinforced-cognitive-framework-for-end-to-end-autonomous-driving-iclr-2026-github" title="Permanent link">&para;</a></h2>
+<h3 id="_9">배경 및 동기<a class="headerlink" href="#_9" title="Permanent link">&para;</a></h3>
+<p>Vision-Language Model(VLM) 기반의 자율주행 시스템은 장면 이해와 추론 능력에서 큰 잠재력을 보여왔지만, 근본적인 <strong>언어-행동 불일치(language-action mismatch)</strong> 문제를 안고 있다. VLM이 생성하는 언어적 추론과 실제 연속적인 주행 궤적 사이에는 본질적인 간극이 존재한다. 기존 접근법들은 VLM의 출력을 직접 이산화된 행동 토큰으로 변환하거나, 단순한 MLP 헤드를 통해 궤적을 생성하는데, 이는 물리적으로 실현 가능하고 부드러운 궤적을 보장하지 못한다. 또한 대부분의 VLM 기반 자율주행 연구는 안전성과 편안함이라는 실제 주행 요구사항을 학습 과정에서 직접 최적화하지 않아, 시뮬레이션 환경에서의 실제 주행 성능이 제한적이었다. Xiaomi EV 연구팀이 주도한 이 연구는 이러한 문제들을 체계적으로 해결하고자 한다.</p>
+<h3 id="_10">핵심 방법론/아이디어<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<p>ReCogDrive는 자기회귀적 이해 모듈과 확산(diffusion) 기반 궤적 플래너를 결합한 <strong>인지적 프레임워크</strong>로, 세 단계의 학습 파이프라인을 통해 안전하고 편안한 주행 정책을 학습한다.</p>
+<p><strong>1단계 - 인지적 이해 학습</strong>: 계층적 3단계 데이터 파이프라인(생성→정제→품질 제어)을 통해 인간의 주행 인지를 VLM에 주입한다. Qwen2.5VL-72B를 활용한 자동 어노테이션으로 752K 개의 주행 QA 쌍(NAVSIM-ReCogDrive)을 포함한 12개의 고품질 주행 QA 데이터셋을 구축했다. 이를 통해 VLM(2B/8B 변형)이 순차적 운전 의사결정 과정을 모사하도록 학습한다.</p>
+<p><strong>2단계 - 확산 기반 궤적 계획</strong>: VLM의 언어적 추론을 조건으로 확산 플래너가 연속적이고 물리적으로 실현 가능한 궤적을 생성한다. 이는 언어 토큰을 직접 행동으로 변환하는 기존 방식의 한계를 극복하여, 부드럽고 자연스러운 주행 궤적을 보장한다.</p>
+<p><strong>3단계 - 강화학습 최적화</strong>: 논문의 핵심 기여인 <strong>Diffusion Group Relative Policy Optimization(DiffGRPO)</strong>를 도입한다. 이는 확산 모델에 특화된 강화학습 기법으로, 안전성(충돌 회피)과 편안함(궤적 부드러움)을 직접 보상 함수로 정의하여 정책을 최적화한다. 기존 GRPO를 확산 모델의 반복적 디노이징 과정에 맞게 확장한 것이 기술적 핵심이다.</p>
+<pre class="mermaid"><code>graph LR
+    A[다시점 카메라 입력] --&gt; B[VLM 이해 모듈&lt;br/&gt;2B/8B]
+    B --&gt; C[주행 인지 추론]
+    C --&gt; D[Diffusion Planner]
+    D --&gt; E[궤적 후보 생성]
+    E --&gt; F[DiffGRPO&lt;br/&gt;강화학습]
+    F --&gt; G[안전+편안 궤적]</code></pre>
+<h3 id="_11">주요 결과 및 분석<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<p>ReCogDrive-Base-RL(2B 모델 + 강화학습)은 NAVSIM 벤치마크에서 PDMS 90.8을 달성하여, 기존 VLM 기반 최고 성능을 대폭 갱신했다. Base-VLM만으로는 84.1이었던 점수가 확산 플래너 추가로 개선되고, DiffGRPO까지 적용하면 90.8까지 향상되어 각 단계의 기여가 명확히 검증되었다. 8B 대형 모델(ReCogDrive-Large-RL)은 90.4 PDMS로, 모델 크기 증가가 반드시 성능 향상으로 이어지지 않음을 보여주는 흥미로운 결과를 제시했다.</p>
+<p>CARLA 기반 Bench2Drive 시뮬레이션에서는 성공률 45.45%, 효율성 138.18을 기록했다. 언어 이해 측면에서는 DriveLM GPT-Score 67.30, 계획 능력 점수 70.20을 달성했다. 특히 주목할 점은 12개의 고품질 주행 QA 데이터셋과 2B/8B VLM 체크포인트, 전체 학습/평가 프레임워크가 오픈소스로 공개되어, 연구 커뮤니티의 재현성과 후속 연구가 보장된다는 것이다.</p>
+<h3 id="_12">자율주행 분야에서의 시사점<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<p>ReCogDrive는 자율주행 분야에서 여러 중요한 선례를 확립한다. 첫째, <strong>강화학습의 실질적 적용</strong>이다. DiffGRPO를 통해 안전성과 편안함을 직접 최적화함으로써, 단순히 인간 시연을 모방하는 것을 넘어 실제 주행 품질을 향상시키는 방법론을 제시했다. 이는 Waymo나 Tesla가 추구하는 실제 도로 주행 품질 향상에 직접 적용 가능한 기법이다. 둘째, <strong>Xiaomi EV의 기술력 과시</strong>이다. 전통적 자동차 제조사가 아닌 기술 기업이 ICLR 2026급 연구를 주도하며, 중국 신흥 EV 업체들의 자율주행 AI 역량이 세계적 수준임을 입증했다. 셋째, <strong>VLM과 확산 모델의 결합</strong>이라는 새로운 아키텍처 패턴을 제안함으로써, 언어적 추론 능력과 연속적 궤적 생성의 장점을 동시에 취하는 방향을 제시했다. 이는 향후 end-to-end 자율주행 모델의 표준 설계 패턴으로 자리잡을 가능성이 높다.</p>
+<blockquote>
+<p>원문: https://github.com/xiaomi-research/recogdrive</p>
+</blockquote>
+<hr />
+<h2 id="4-gen-1-scaling-embodied-foundation-models-to-mastery-generalist-ai-blog">4. GEN-1: Scaling Embodied Foundation Models to Mastery — Generalist AI Blog<a class="headerlink" href="#4-gen-1-scaling-embodied-foundation-models-to-mastery-generalist-ai-blog" title="Permanent link">&para;</a></h2>
+<h3 id="_13">배경 및 동기<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<p>로봇 학습 분야에서 범용 기초 모델(foundation model)의 가능성은 오랫동안 논의되어 왔지만, 실제 물리적 작업에서 산업 수준의 신뢰성을 달성한 모델은 없었다. 기존의 로봇 학습 모델들은 개별 작업에 대해 처음부터(from scratch) 학습해야 했으며, 작업 간 지식 전이가 제한적이었다. 또한 실험실 수준의 성공률(60~80%)은 실제 산업 배포에 필요한 99%+ 신뢰성과는 큰 격차가 있었다. Generalist AI는 2025년 11월 GEN-0를 발표하며 로봇 기초 모델의 가능성을 처음 보여주었고, 불과 5개월 만인 2026년 4월 GEN-1을 통해 <strong>"간단한 물리적 작업의 숙달(mastery)"</strong>이라는 새로운 성능 임계점을 돌파했다고 발표했다. 이는 언어 모델에서 관찰된 스케일링 법칙이 로봇 학습에도 적용될 수 있음을 실증적으로 보여주는 중요한 이정표이다.</p>
+<h3 id="_14">핵심 방법론/아이디어<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
+<p>GEN-1은 실시간으로 행동을 출력하는 대규모 멀티모달 모델로, 단순한 모델 가중치가 아닌 <strong>완전한 시스템</strong>으로 설계되었다. 핵심 기술 요소는 다음과 같다.</p>
+<p><strong>사전학습 전략</strong>: 50만 시간 이상의 실세계 상호작용 데이터를 기반으로 사전학습하되, 기본 모델에는 로봇 특화 데이터를 포함하지 않는다. 데이터는 주로 저비용 웨어러블 기기로 캡처한 인간 활동 데이터에서 수집된다. 이를 통해 물리적 세계의 동역학, 물체 조작의 기본 원리, 공간적 추론 능력 등을 범용적으로 학습한다.</p>
+<p><strong>미세조정 효율성</strong>: GEN-0 대비 10배 적은 작업별 데이터로 동등한 성능을 달성한다. 각 시연 결과에 필요한 로봇 데이터는 약 1시간 분량에 불과하다. 이는 사전학습된 지식이 효과적으로 전이됨을 의미한다.</p>
+<p><strong>추론 시점 기법</strong>: "Harmonic Reasoning"이라는 독자적 추론 가속 기법을 도입하여, 기존 방법 대비 약 3배 빠른 실시간 행동 생성을 달성한다. 예를 들어 상자 조립 작업에서 GEN-0의 ~34초 대비 GEN-1은 ~12.1초만에 완료한다.</p>
+<p><strong>적응적 즉흥 능력(Improvisational Intelligence)</strong>: 학습 분포 밖의 예상치 못한 상황(물체가 부딪혀 위치가 변하거나, 변형 가능한 물체가 비정상적 형태인 경우)에서도 자율적으로 복구하고 적응하는 능력을 보인다.</p>
+<p>시스템은 고급 사전학습, 후처리 정제, 경험 기반 강화학습, 멀티모달 인간 가이드 통합, 추론 시점 최적화, 페타바이트 규모 분산 학습 인프라를 포괄하는 완전한 파이프라인으로 구성된다.</p>
+<h3 id="_15">주요 결과 및 분석<a class="headerlink" href="#_15" title="Permanent link">&para;</a></h3>
+<p>GEN-1의 가장 놀라운 성과는 <strong>다수 작업에서 약 99%의 성공률</strong>을 달성한 것이다. 구체적으로 자동차 부품 키팅 1시간 연속 운용, 티셔츠 접기 86회 연속 무실패, 로봇 청소기 정비 200회 이상, 블록 패킹 1,800회, 상자 접기 200회 이상, 핸드폰 패킹 100회 이상을 기록했다.</p>
+<p>GEN-0와의 비교에서 성능 향상이 극적이다: 로봇 청소기 정비 50%→99%, 상자 접기 81%→99%, 핸드폰 패킹 62%→99%. From-scratch 학습 대비로는 로봇 청소기 정비 2%→99%, 상자 접기 13%→99%로, 사전학습의 효과가 압도적임을 보여준다. 평균적으로 GEN-0(64%)과 from-scratch(19%) 대비 GEN-1(99%)은 각각 35%p, 80%p의 향상을 달성했다.</p>
+<p>다만 연구팀은 GEN-1이 시도한 모든 작업을 해결할 수 있는 것은 아니며, 일부 작업은 실세계 배포에 필요한 성공률이나 속도에 미치지 못한다는 한계를 투명하게 밝혔다.</p>
+<h3 id="_16">자율주행 분야에서의 시사점<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<p>GEN-1은 직접적인 자율주행 연구는 아니지만, 자율주행 AI에 세 가지 중요한 시사점을 제공한다. 첫째, <strong>스케일링 법칙의 실물 세계 적용 검증</strong>이다. 대규모 인간 활동 데이터로 사전학습한 기초 모델이 특정 물리적 작업에서 산업 수준 성능을 달성할 수 있다는 것은, 대규모 주행 데이터로 사전학습한 자율주행 기초 모델도 동일한 경로를 따를 수 있음을 시사한다. 둘째, <strong>적은 도메인 데이터로의 전이</strong>가 가능하다는 것은, 특정 도시나 도로 환경에 대한 소량의 적응 데이터만으로도 높은 주행 성능을 달성할 수 있는 가능성을 보여준다. 셋째, <strong>즉흥적 적응 능력</strong>은 자율주행에서 가장 어려운 엣지 케이스 대응 문제에 대한 근본적 해결책을 암시한다. 학습 분포 밖 상황에서 자율적으로 복구하는 능력은 L4/L5 자율주행 달성에 핵심적인 요소이다. Waymo, Tesla, NVIDIA 등 주요 자율주행 기업들이 기초 모델 접근법을 채택하고 있는 현재, GEN-1의 성과는 이 방향의 타당성을 강력히 뒷받침한다.</p>
+<blockquote>
+<p>원문: https://generalistai.com/blog/apr-02-2026-GEN-1</p>
+</blockquote>
+<hr />
+<h2 id="5-bayesianvla-bayesian-decomposition-of-vision-language-action-models-via-latent-action-queries-arxiv">5. BayesianVLA: Bayesian Decomposition of Vision Language Action Models via Latent Action Queries — arXiv<a class="headerlink" href="#5-bayesianvla-bayesian-decomposition-of-vision-language-action-models-via-latent-action-queries-arxiv" title="Permanent link">&para;</a></h2>
+<h3 id="_17">배경 및 동기<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<p>Vision-Language-Action(VLA) 모델은 시각적 관측, 언어 지시, 행동 출력을 단일 정책으로 통합하는 강력한 패러다임이지만, 실제 배포 시 심각한 일반화 문제에 직면한다. 특히 이 논문이 주목하는 것은 <strong>"정보 붕괴(Information Collapse)"</strong> 현상이다. 목표 지향적 데이터로 학습된 VLA 모델은 시각 정보에 과도하게 의존하게 되며, 언어 지시가 시각 입력만으로도 예측 가능해지면서 모델이 "언어를 무시하는 비전 전용 정책"으로 퇴화한다. 이는 분포 외(OOD) 시나리오에서 새로운 지시나 복잡한 멀티태스크 상황에 대한 일반화를 심각하게 저해한다.</p>
+<p>이 문제의 근본 원인은 학습 데이터에서 시각 정보와 언어 지시 사이의 강한 상관관계에 있다. 예를 들어, 빨간 블록이 보이면 "빨간 블록을 집어라"는 지시가 대부분이므로, 모델은 언어를 읽지 않고도 시각만으로 올바른 행동을 예측할 수 있는 단축경로를 학습하게 된다. 기존 연구들은 이 문제를 인식하지 못했거나, 단순한 데이터 증강으로 대응하는 데 그쳤다.</p>
+<h3 id="_18">핵심 방법론/아이디어<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<p>BayesianVLA는 베이지안 분해(Bayesian Decomposition)를 통해 정보 붕괴 문제를 체계적으로 해결하는 프레임워크이다. 핵심 아이디어는 행동 생성 과정을 두 가지 확률 분포로 명시적으로 분리하는 것이다.</p>
+<p><strong>이중 분기(Dual-Branch) 아키텍처</strong>: 학습 가능한 Latent Action Queries를 도입하여 두 가지 분포를 동시에 추정한다:
+- <strong>비전 전용 사전 분포 p(a|v)</strong>: 시각 정보만으로 예측 가능한 행동 분포
+- <strong>언어 조건부 사후 분포 π(a|v,ℓ)</strong>: 시각 정보와 언어 지시를 모두 고려한 행동 분포</p>
+<p><strong>조건부 점별 상호정보량(PMI) 최대화</strong>: 최적화 목적함수는 행동과 언어 지시 사이의 조건부 PMI를 최대화하도록 설계된다. 이는 비전 단축경로(vision shortcut)를 <strong>명시적으로 벌점화</strong>하면서 언어에 기반한 행동을 <strong>보상</strong>하는 효과를 낸다. 수학적으로, π(a|v,ℓ)가 p(a|v)와 다를수록(즉, 언어 지시가 실제로 행동을 변화시킬수록) 높은 보상을 받는다.</p>
+<pre class="mermaid"><code>graph TD
+    A[시각 관측 v] --&gt; B[비전 전용 분기]
+    A --&gt; C[언어 조건부 분기]
+    D[언어 지시 ℓ] --&gt; C
+    B --&gt; E["사전 분포 p(a|v)"]
+    C --&gt; F["사후 분포 π(a|v,ℓ)"]
+    E --&gt; G[PMI 최대화]
+    F --&gt; G
+    G --&gt; H[언어 기반 행동 출력]</code></pre>
+<p>이 방법의 핵심적 장점은 <strong>추가 학습 데이터가 전혀 필요 없다</strong>는 것이다. 기존 데이터셋에서 동일한 데이터를 사용하되, 학습 목적함수만 변경함으로써 정보 붕괴 문제를 해결한다. 이는 실용적 관점에서 매우 큰 이점이다.</p>
+<h3 id="_19">주요 결과 및 분석<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<p>BayesianVLA는 SimplerEnv OOD 벤치마크에서 기존 방법 대비 <strong>11.3%의 성능 향상</strong>을 달성했다. SimplerEnv와 RoboCasa 두 플랫폼에서 테스트되었으며, 일반화와 언어 기반 행동(language grounding) 모두에서 "상당한 개선(substantial gains)"을 보였다.</p>
+<p>특히 주목할 점은 OOD 시나리오에서의 성능 향상이다. 학습 시 보지 못한 새로운 지시나 복잡한 멀티태스크 상황에서, 기존 VLA 모델이 비전에만 의존하여 실패하는 경우에도 BayesianVLA는 언어 지시를 올바르게 따르는 행동을 생성할 수 있다. 이는 정보 붕괴 문제가 실제로 성능 저하의 주요 원인이었으며, 베이지안 분해가 이를 효과적으로 해결함을 실증한다.</p>
+<p>논문은 2026년 1월 21일에 arXiv에 최초 제출되었고 1월 31일에 업데이트되었으며, 구조적으로 간결하면서도 이론적 근거가 탄탄한 접근법을 제시한다.</p>
+<h3 id="_20">자율주행 분야에서의 시사점<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
+<p>BayesianVLA의 정보 붕괴 분석과 해결책은 자율주행 VLA 모델에 직접적으로 적용 가능하다. 자율주행에서도 "직진하라", "좌회전하라" 같은 내비게이션 명령이 현재 도로 상황으로부터 대부분 예측 가능한 경우가 많아, 동일한 정보 붕괴 현상이 발생할 수 있다. 이 경우 모델은 언어 명령을 무시하고 시각 정보에만 의존하게 되어, 예상치 못한 경로 변경이나 복잡한 교차로 상황에서 올바른 판단을 내리지 못할 수 있다.</p>
+<p>베이지안 분해 접근법은 추가 데이터 없이 기존 학습 파이프라인의 목적함수만 수정하면 되므로, OpenDriveVLA, DriveVLA-W0, AutoVLA 등 기존 자율주행 VLA 모델에 즉시 통합 가능하다. 또한 이 방법론은 자율주행의 해석 가능성(interpretability)도 개선할 수 있다. 비전 전용 사전 분포와 언어 조건부 사후 분포를 분리함으로써, 특정 주행 결정에서 언어 명령이 얼마나 영향을 미쳤는지를 정량적으로 분석할 수 있기 때문이다. 이는 안전 검증과 사고 분석에 중요한 도구가 될 수 있다.</p>
+<blockquote>
+<p>원문: https://arxiv.org/abs/2601.15197</p>
+</blockquote>
+<hr />
+<h2 id="_21">참고 링크 모음<a class="headerlink" href="#_21" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2602.10098">VLA-JEPA: Enhancing Vision-Language-Action Model with Latent World Model</a></li>
+<li><a href="https://github.com/happinesslz/DrivePI">DrivePI: Spatial-aware 4D MLLM for Unified Autonomous Driving</a></li>
+<li><a href="https://github.com/xiaomi-research/recogdrive">ReCogDrive: A Reinforced Cognitive Framework for End-to-End Autonomous Driving</a></li>
+<li><a href="https://generalistai.com/blog/apr-02-2026-GEN-1">GEN-1: Scaling Embodied Foundation Models to Mastery</a></li>
+<li><a href="https://arxiv.org/abs/2601.15197">BayesianVLA: Bayesian Decomposition of Vision Language Action Models</a></li>
+</ul>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  맨위로
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tabs", "navigation.top", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\ud074\ub9bd\ubcf4\ub4dc\uc5d0 \ubcf5\uc0ac\ub428", "clipboard.copy": "\ud074\ub9bd\ubcf4\ub4dc\ub85c \ubcf5\uc0ac", "search.result.more.one": "\uc774 \ubb38\uc11c\uc5d0\uc11c 1\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.more.other": "\uc774 \ubb38\uc11c\uc5d0\uc11c #\uac1c\uc758 \uac80\uc0c9 \uacb0\uacfc \ub354 \ubcf4\uae30", "search.result.none": "\uac80\uc0c9\uc5b4\uc640 \uc77c\uce58\ud558\ub294 \ubb38\uc11c\uac00 \uc5c6\uc2b5\ub2c8\ub2e4", "search.result.one": "1\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.other": "#\uac1c\uc758 \uc77c\uce58\ud558\ub294 \ubb38\uc11c", "search.result.placeholder": "\uac80\uc0c9\uc5b4\ub97c \uc785\ub825\ud558\uc138\uc694", "search.result.term.missing": "\ud3ec\ud568\ub418\uc9c0 \uc54a\uc740 \uac80\uc0c9\uc5b4", "select.version": "\ubc84\uc804 \uc120\ud0dd"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
